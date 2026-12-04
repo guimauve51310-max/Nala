@@ -78,13 +78,12 @@ class Entite:
 
     def tous_les_chemins(self):
         """
-        Retourne une liste de tous les chemins de l'entité :
-        - Si sous_chemins est vide : [points]
-        - Sinon : sous_chemins (qui contient déjà points en premier)
+        Retourne le contour principal actuel, suivi des chemins secondaires.
+
+        Les transformations remplacent points, tandis que sous_chemins
+        peut encore contenir le contour initial en première position.
         """
-        if self.sous_chemins:
-            return self.sous_chemins
-        return [self.points] if self.points else []
+        return [self.points, *self.sous_chemins[1:]] if self.points else []
 
 
 # =============================================================================
